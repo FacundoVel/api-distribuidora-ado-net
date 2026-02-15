@@ -48,6 +48,7 @@ namespace Distribuidora.Controllers
         }
 
         //DELETE: eliminar un producto
+        [HttpDelete("{id}")]
         public ActionResult EliminarProducto(int id)
         {
             productoRepository.DeleteProducto(id);

@@ -13,7 +13,7 @@ namespace Distribuidora.Repositories
             using (var connection = new SqliteConnection(cadenaConexion))
             {
                 connection.Open();
-                var query = "INSERT INTO Productos (Descripcionm, Precio) VALUES (@desc, @precio)";
+                var query = "INSERT INTO Productos (Descripcion, Precio) VALUES (@desc, @precio)";
 
                 using(var command = new SqliteCommand(query, connection))
                 {
@@ -49,7 +49,7 @@ namespace Distribuidora.Repositories
             using (var connection = new SqliteConnection(cadenaConexion))
             {
                 connection.Open();
-                var query = "SELECT idProducto, Descripcion, Precio FROM Producto";
+                var query = "SELECT idProducto, Descripcion, Precio FROM Productos";
 
                 using (var command = new SqliteCommand(query, connection))
                 {
