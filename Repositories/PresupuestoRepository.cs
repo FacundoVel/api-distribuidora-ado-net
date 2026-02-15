@@ -1,3 +1,5 @@
+using System.Data;
+using System.Data.SqlTypes;
 using Distribuidora.Models;
 using Microsoft.Data.Sqlite;
 using SQLitePCL;
@@ -7,7 +9,7 @@ namespace Distribuidora.Repositories
     public class PresupuestoRepository
     {
         private readonly string cadenaConexion = "Data Source=Tienda.db;Cache=Shared";
-        
+
         //crear presupuesto y devolver idgenerado
         public int CreatePresupuesto(Presupuesto presupuesto)
         {
@@ -77,6 +79,102 @@ namespace Distribuidora.Repositories
                     }
                 }
                 return lista;
+            }
+        }
+
+        //obtener presupuesto por id
+        public Presupuesto GetPresupuestoPorId(int id)
+        {
+            Presupuesto presupuesto = null;
+            using (var connection = new SqliteConnection(cadenaConexion))
+            {
+                connection.Open();
+                string queryCabecera = "SELECT idPresupuesto, NombreDestinatario, FechaCreacion FROM Presupuestos WHERE idPresupuesto = @id";
+
+                using (var command = new SqliteCommand(queryCabecera, connection))
+                {
+                    command.Parameters.AddWithValue("@id", id);
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            presupuesto = new Presupuesto
+                            {
+                                IdPresupuesto = Convert.ToInt32(reader["idPresupuesto"]),
+                                NombreDestinatario = reader["NombreDestinatario"].ToString(),
+                                FechaCreacion = Convert.ToDateTime(reader["FechaCreacion"]),
+                                Detalle = new List<PresupuestoDetalle>()
+
+                            };
+                        }
+                    }
+                }
+                if (presupuesto == null) return null;
+
+                string queryDetalle = "SELECT idProducto, Cantidad FROM PresupuestosDetalle WHERE idPresupuesto = @id";
+
+                using (var command = new SqliteCommand(queryDetalle, connection))
+                {
+                    command.Parameters.AddWithValue("@id", id);
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            var detalle = new PresupuestoDetalle
+                            {
+                                Cantidad = Convert.ToInt32(reader["Cantidad"]),
+                                Producto = new Producto
+                                {
+                                    IdProducto = Convert.ToInt32(reader["idProducto"])
+                                }
+                            };
+                            presupuesto.Detalle.Add(detalle);
+                        }
+                    }
+                }
+                //completar los datos de los productos
+                foreach (var item in presupuesto.Detalle)
+                {
+                    string queryProducto = "SELECT Descripcion, Precio FROM Productos WHERE idProducto = @idProd";
+                    using (var commandProd = new SqliteCommand(queryProducto, connection))
+                    {
+                        commandProd.Parameters.AddWithValue("@idProd", item.Producto.IdProducto);
+
+                        using (var readerProd = commandProd.ExecuteReader())
+                        {
+                            if(readerProd.Read())
+                            {
+                                item.Producto.Descripcion = readerProd["Descripcion"].ToString();
+                                item.Producto.Precio = Convert.ToInt32(readerProd["Precio"]);
+                            }
+                        }
+                    }
+                }
+            }
+            return presupuesto;
+        }
+
+        //eliminar presupuesto
+        public void EliminarPresupuesto(int id)
+        {
+            using (var connection = new SqliteConnection(cadenaConexion))
+            {
+                connection.Open();
+
+                string query = "DELETE FROM PresupuestosDetalle WHERE idPresupuesto = @id";
+                using (var command = new SqliteCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", id);
+                    command.ExecuteNonQuery();
+                }
+
+                //borramos la cabecera
+                string querycabecera = "DELETE FROM Presupuestos WHERE idPresupuesto = @id";
+                using (var command = new SqliteCommand(querycabecera, connection))
+                {
+                    command.Parameters.AddWithValue("@id", id);
+                    command.ExecuteNonQuery();
+                }
             }
         }
     }
