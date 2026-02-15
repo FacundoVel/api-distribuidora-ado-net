@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\TP_7.csproj": {}
+    "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\api-distribuidora-ado-net\\TP_7.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\TP_7.csproj": {
+    "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\api-distribuidora-ado-net\\TP_7.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\TP_7.csproj",
+        "projectUniqueName": "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\api-distribuidora-ado-net\\TP_7.csproj",
         "projectName": "TP_7",
-        "projectPath": "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\TP_7.csproj",
+        "projectPath": "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\api-distribuidora-ado-net\\TP_7.csproj",
         "packagesPath": "C:\\Users\\Facundo\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\obj\\",
+        "outputPath": "C:\\Users\\Facundo\\Desktop\\preparacion para taller2\\TP_7\\api-distribuidora-ado-net\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Facundo\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -47,6 +47,10 @@
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[9.0.9, )"
+            },
+            "Microsoft.Data.SQLite": {
+              "target": "Package",
+              "version": "[10.0.3, )"
             }
           },
           "imports": [
